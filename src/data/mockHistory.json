@@ -1,0 +1,27 @@
+[
+  {
+    "productId": "sensor-kit-a",
+    "failureRate": 0.28,
+    "notes": ["Returned due to calibration drift", "Late delivery incidents"]
+  },
+  {
+    "productId": "gateway-pro",
+    "failureRate": 0.12,
+    "notes": ["Minor firmware issues resolved"]
+  },
+  {
+    "productId": "analytics-license",
+    "failureRate": 0.18,
+    "notes": ["Renewal delays on multi-year terms"]
+  },
+  {
+    "productId": "battery-pack",
+    "failureRate": 0.35,
+    "notes": ["High return rate in cold environments"]
+  },
+  {
+    "productId": "rugged-enclosure",
+    "failureRate": 0.1,
+    "notes": ["No major issues"]
+  }
+]

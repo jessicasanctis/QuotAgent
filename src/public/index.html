@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RFQ Multi-Agent UI</title>
+    <style>
+      :root {
+        --bg: #eef4fb;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --primary: #2563eb;
+        --accent: #0ea5e9;
+        --danger: #ef4444;
+        --success: #16a34a;
+        --border: #e2e8f0;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .upload-card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid var(--border);
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+        box-sizing: border-box;
+        background: #f8fafc;
+      }
+
+      button {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .pill-danger {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+
+      .pill-success {
+        background: #dcfce7;
+        color: var(--success);
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .card-header .section-title {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .metric {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .panel {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 10px 12px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .scroll-panel {
+        max-height: 240px;
+        overflow: auto;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .list li {
+        margin: 4px 0;
+      }
+
+      .pre-wrap {
+        white-space: pre-wrap;
+      }
+
+      details {
+        margin-top: 12px;
+      }
+
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 16px;
+        border-radius: 10px;
+        overflow: auto;
+        max-height: 420px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="page" style="display: flex; gap: 32px; align-items: flex-start;">
+      <!-- Left Sidebar: Submit RFQ -->
+      <div style="width: 340px; min-width: 280px;">
+        <div class="card" style="padding: 24px 20px; box-shadow: 0 4px 24px rgba(15,23,42,0.10);">
+          <div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Submit RFQ</div>
+          <div class="muted" style="margin-bottom: 16px;">Paste your RFQ text below for intelligent commercial analysis.</div>
+          <label for="rfqDetails">RFQ Details</label>
+          <textarea id="rfqDetails" rows="6" style="margin-bottom: 12px; resize: vertical;"></textarea>
+          <label for="rfqFile">or Upload PDF/DOCX</label>
+          <input id="rfqFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="margin-bottom: 12px;" />
+          <label for="clientName">Client Name</label>
+          <input id="clientName" type="text" placeholder="Acme Corp" style="margin-bottom: 12px;" />
+          <label for="industry">Industry</label>
+          <select id="industry" style="margin-bottom: 18px;">
+            <option>Manufacturing</option>
+            <option>Oil & Gas</option>
+            <option>Construction</option>
+            <option>Healthcare</option>
+            <option>Other</option>
+          </select>
+          <button id="submitBtn" style="width: 100%; margin-top: 8px;">Process RFQ</button>
+        </div>
+      </div>
+
+      <!-- Right: Intelligence Dashboard -->
+      <div style="flex: 1;">
+        <div class="header" style="margin-bottom: 8px;">
+          <div>
+            <div class="title" style="font-size: 22px;">Intelligence Dashboard</div>
+            <div class="subtitle">Strategic analysis complete. 8 neural agents have processed the request.</div>
+          </div>
+          <span class="pill pill-success" style="font-size: 13px;">Live Insights</span>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <details open>
+            <summary style="font-weight: 700; font-size: 16px;">1. RFQ Summary</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Summary</div>
+                <span class="pill" id="riskPill">Risk: n/a</span>
+              </div>
+              <div id="summary" class="muted">Waiting for input...</div>
+              <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="pill" id="winPill">Win: n/a</span>
+                <span class="pill" id="safePill">Safe: n/a</span>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">2. Requirement Analysis</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Scope of work</div>
+              </div>
+              <div class="grid grid-2">
+                <div>
+                  <div class="muted">Products</div>
+                  <div id="scopeProducts" class="metric">n/a</div>
+                </div>
+                <div>
+                  <div class="muted">Document type</div>
+                  <div id="scopeDocType" class="metric">RFQ</div>
+                </div>
+                <div>
+                  <div class="muted">Deadlines</div>
+                  <div id="scopeDeadlines" class="metric">n/a</div>
+                </div>
+                <div>
+                  <div class="muted">Payment terms</div>
+                  <div id="scopePayments" class="metric">n/a</div>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">3. Risk Assessment</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Risk Agent</div>
+              </div>
+              <div id="redFlags" style="margin-bottom: 8px;"></div>
+              <div class="panel scroll-panel">
+                <div class="muted">Explanation</div>
+                <div id="riskExplanation" class="pre-wrap"></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">4. Pricing Optimization</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Pricing & Recommendations</div>
+              </div>
+              <div class="panel scroll-panel">
+                <div class="muted">Suggested bundles</div>
+                <div id="bundleList" class="pre-wrap"></div>
+                <div class="muted" style="margin-top: 8px;">Accessories</div>
+                <div id="accessoryList" class="pre-wrap"></div>
+                <div class="muted" style="margin-top: 8px;">Alternatives</div>
+                <div id="alternativeList" class="pre-wrap"></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">5. Product Recommendations</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Client Proposal</div>
+              </div>
+              <div class="panel">
+                <div id="proposalText" class="pre-wrap"></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">6. Negotiation Strategy</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Analytical Agent</div>
+              </div>
+              <div class="panel scroll-panel">
+                <div class="muted">Mandatory</div>
+                <div id="mandatoryList" class="pre-wrap"></div>
+                <div class="muted" style="margin-top: 8px;">Optional</div>
+                <div id="optionalList" class="pre-wrap"></div>
+                <div class="muted" style="margin-top: 8px;">Ambiguities</div>
+                <div id="ambiguityList" class="pre-wrap"></div>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary style="font-weight: 700; font-size: 16px;">7. Email Workflow Status</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="card-header">
+                <div class="section-title">Email Agent</div>
+              </div>
+              <div class="panel">
+                <div class="muted">(Email workflow status will appear here.)</div>
+              </div>
+            </div>
+          </details>
+          <details open>
+            <summary style="font-weight: 700; font-size: 16px;">8. Learning & Memory Dashboard</summary>
+            <div class="card" style="margin-top: 8px;">
+              <div class="section-title">Learning & Memory Dashboard</div>
+              <div style="display: flex; gap: 32px; align-items: center; margin-bottom: 12px;">
+                <div>
+                  <div class="muted">TOTAL PROCESSED</div>
+                  <div id="memTotal" class="metric">0</div>
+                </div>
+                <div>
+                  <div class="muted">AVG RISK SCORE</div>
+                  <div id="memRisk" class="metric">0</div>
+                </div>
+                <div>
+                  <div class="muted">LAST PROCESSED</div>
+                  <div id="memLast" class="metric">-</div>
+                </div>
+              </div>
+              <div style="background: #f1f5f9; border-radius: 8px; padding: 12px;">
+                <div class="muted" style="margin-bottom: 6px;">STRATEGIC TRENDS <span class="pill pill-success" style="float: right; font-size: 11px;">Active Session</span></div>
+                <div style="height: 38px; background: #e0e7ef; border-radius: 6px; opacity: 0.7; margin-bottom: 2px;"></div>
+                <div style="font-size: 12px; color: #64748b; text-align: center;">Neural memory updated with new risk patterns and commercial constraints.</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <details>
+          <summary>Show raw JSON</summary>
+          <pre id="output"></pre>
+        </details>
+      </div>
+    </div>
+
+    <script>
+      const submitBtn = document.getElementById("submitBtn");
+      const output = document.getElementById("output");
+      const summary = document.getElementById("summary");
+      const rfqFile = document.getElementById("rfqFile");
+      const riskPill = document.getElementById("riskPill");
+      const winPill = document.getElementById("winPill");
+      const safePill = document.getElementById("safePill");
+      const scopeProducts = document.getElementById("scopeProducts");
+      const scopeDeadlines = document.getElementById("scopeDeadlines");
+      const scopePayments = document.getElementById("scopePayments");
+      const mandatoryList = document.getElementById("mandatoryList");
+      const optionalList = document.getElementById("optionalList");
+      const ambiguityList = document.getElementById("ambiguityList");
+      const redFlags = document.getElementById("redFlags");
+      const riskExplanation = document.getElementById("riskExplanation");
+      const bundleList = document.getElementById("bundleList");
+      const accessoryList = document.getElementById("accessoryList");
+      const alternativeList = document.getElementById("alternativeList");
+      const proposalText = document.getElementById("proposalText");
+
+      submitBtn.addEventListener("click", async () => {
+        submitBtn.disabled = true;
+        summary.textContent = "Processing...";
+        output.textContent = "";
+        proposalText.textContent = "";
+
+        try {
+          const formData = new FormData();
+          if (rfqFile.files.length === 0) {
+            output.textContent = "Please select a PDF or DOCX file.";
+            submitBtn.disabled = false;
+            return;
+          }
+          formData.append("rfqFile", rfqFile.files[0]);
+
+          const response = await fetch("/rfq/process", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await response.json();
+          const resp = data?.response ?? {};
+          const risk = resp?.risk?.riskScore ?? "n/a";
+          const winPrice = resp?.predictive?.winPrice ?? "n/a";
+          const safePrice = resp?.predictive?.safePrice ?? "n/a";
+          const proposal = resp?.client?.proposalSummary ?? "No proposal summary.";
+
+          const scopeSummary = resp?.analytical?.scopeSummary || "";
+          const specFallback = (resp?.ingestion?.specs || []).slice(0, 2).join(" ");
+          summary.textContent = scopeSummary || specFallback || "Summary unavailable.";
+          riskPill.textContent = `Risk: ${risk}`;
+          winPill.textContent = `Win: ${winPrice}`;
+          safePill.textContent = `Safe: ${safePrice}`;
+
+          const productList = resp?.ingestion?.products || [];
+          scopeProducts.textContent = productList.join(", ") || specFallback || "n/a";
+          scopeDeadlines.textContent = (resp?.ingestion?.deadlines || []).join(", ") || "n/a";
+          scopePayments.textContent = (resp?.ingestion?.paymentTerms || []).join(", ") || "n/a";
+
+          mandatoryList.textContent = (resp?.analytical?.mandatory || []).join("\n") || "n/a";
+          optionalList.textContent = (resp?.analytical?.optional || []).join("\n") || "n/a";
+          ambiguityList.textContent = (resp?.analytical?.ambiguities || []).join("\n") || "n/a";
+
+          const flags = resp?.risk?.redFlags || [];
+          redFlags.innerHTML = flags.length
+            ? flags.map((flag) => `<span class="pill pill-danger">${flag}</span>`).join(" ")
+            : `<span class="pill pill-success">No red flags</span>`;
+          riskExplanation.textContent = (resp?.risk?.explanation || []).join("\n") || "n/a";
+
+          bundleList.textContent = (resp?.recommendation?.bundles || []).join("\n") || "n/a";
+          accessoryList.textContent = (resp?.recommendation?.accessories || []).join("\n") || "n/a";
+          alternativeList.textContent = (resp?.recommendation?.alternatives || []).join("\n") || "n/a";
+
+          proposalText.textContent = proposal;
+          output.textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          summary.textContent = "Request failed.";
+          output.textContent = String(error);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sensor-kit-a",
+    "name": "Industrial Sensor Kit A",
+    "keywords": ["sensor", "kit", "temperature", "pressure", "industrial"],
+    "cost": 120,
+    "baseMargin": 0.25,
+    "accessories": ["Mounting Bracket", "Calibration Pack"],
+    "alternatives": ["Industrial Sensor Kit B"],
+    "bundles": ["Monitoring Starter Bundle"],
+    "industryTags": ["manufacturing", "energy", "utilities"]
+  },
+  {
+    "id": "gateway-pro",
+    "name": "Edge Gateway Pro",
+    "keywords": ["gateway", "edge", "iot", "connectivity"],
+    "cost": 340,
+    "baseMargin": 0.22,
+    "accessories": ["DIN Rail Kit", "Redundant PSU"],
+    "alternatives": ["Edge Gateway Lite"],
+    "bundles": ["Remote Monitoring Bundle"],
+    "industryTags": ["manufacturing", "logistics", "energy"]
+  },
+  {
+    "id": "analytics-license",
+    "name": "Analytics Platform License",
+    "keywords": ["analytics", "dashboard", "platform", "license"],
+    "cost": 900,
+    "baseMargin": 0.35,
+    "accessories": ["Premium Support"],
+    "alternatives": ["Analytics Platform Basic"],
+    "bundles": ["Operations Intelligence Bundle"],
+    "industryTags": ["healthcare", "finance", "manufacturing"]
+  },
+  {
+    "id": "battery-pack",
+    "name": "Long-Life Battery Pack",
+    "keywords": ["battery", "backup", "power", "pack"],
+    "cost": 80,
+    "baseMargin": 0.28,
+    "accessories": ["Battery Charger"],
+    "alternatives": ["Extended Battery Pack"],
+    "bundles": ["Field Deployment Bundle"],
+    "industryTags": ["energy", "logistics", "utilities"]
+  },
+  {
+    "id": "rugged-enclosure",
+    "name": "Rugged Enclosure",
+    "keywords": ["enclosure", "rugged", "housing", "ip67"],
+    "cost": 60,
+    "baseMargin": 0.3,
+    "accessories": ["Gasket Kit"],
+    "alternatives": ["Stainless Enclosure"],
+    "bundles": ["Outdoor Protection Bundle"],
+    "industryTags": ["energy", "construction", "utilities"]
+  }
+]
